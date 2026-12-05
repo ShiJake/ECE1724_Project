@@ -131,7 +131,7 @@ Only the server calls Finnhub, which keeps the free-tier rate limit under contro
 
 - **Price history moved from Spaces to PostgreSQL.** The proposal stored each watch's history as a CSV file in Spaces. Following the TA's feedback, prices are rows in PostgreSQL, and the CSV download is built from the database on request. Spaces now holds each user's portfolio file and the watch logos.
 - **Watch logos** were added: a user can upload an image for each watch, stored in Spaces.
-- **Responsibilities shifted.** Ray built the React frontend and Nathan built the price poller, notifications and Spaces storage, the reverse of the proposal's split. See [Individual Contributions](#individual-contributions).
+- **Responsibilities shifted.** Ray built the React frontend, which the proposal gave to Nathan. Nathan built the price poller and notifications (planned for Ray) and the Spaces storage and portfolio files (planned for Jyotiraditya). Jyotiraditya focused on authentication. See [Individual Contributions](#individual-contributions).
 - **Naming.** The proposal used "ticket" in places. The app consistently says **watch** for a user's tracked stock and **ticker** for the stock symbol.
 
 ### How the course requirements are met
@@ -200,7 +200,9 @@ When a threshold is crossed, the server sends one email to your account's addres
 
 ### Phones
 
-The layout adapts to narrow screens.
+The dashboard adapts to narrow screens.
+
+> **TODO (Ray, before Sunday):** at phone width (390 px) the summary table on Watch Details is wider than the screen, cuts off its first column and makes the page scroll sideways. Wrapping the table in a horizontally scrolling container (for example a `div` with `overflow-x-auto`) would fix it. Once it's fixed, add a phone screenshot of Watch Details here and change "The dashboard adapts" to "The app adapts".
 
 <img src="docs/screenshots/dashboard-phone.png" alt="Dashboard at phone width" width="300">
 
@@ -344,7 +346,7 @@ Commit authors map to people as follows: `Jake Shi` and `ShiJake` are Jake, `Ray
 
 - The Finnhub price poller, the SSE alert stream and alert emails, with edge-case tests; per-user stream isolation and alerts to the watch owner's email.
 - DigitalOcean Spaces storage helpers, the portfolio download and upload routes, and saving the portfolio to Spaces after every change.
-- Moving price history from Spaces to PostgreSQL.
+- Switching price history and the CSV download to read only from PostgreSQL, removing the copy in Spaces.
 - Per-watch logo upload (API and frontend) and removing logos from Spaces when a watch is deleted.
 - The dashboard's portfolio download and upload buttons, and a fix for a login session race.
 
@@ -359,8 +361,8 @@ Commit authors map to people as follows: `Jake Shi` and `ShiJake` are Jake, `Ray
 
 - **Agree on interfaces early, then work in parallel.** Writing the database schema and API contract first let the frontend be built against seeded data before authentication and the poller existed. Passing the user lookup into `createApp()` let backend tests run without signing in.
 - **Keep tests away from outside services.** A real Finnhub key in a local `.env` once made the tests call Finnhub. Tests now ignore those keys and stub `fetch`, and CI runs without any secrets, which keeps results the same everywhere.
-- **Choose storage by how the data is used.** Price history first lived as CSV files in cloud storage. Moving it to PostgreSQL made each poll one insert and each chart one query, and the CSV is now built on request.
-- **The browser's copy of the session can lag behind the server.** Right after signing in or out, the session cached in the browser may not be updated yet. We hit this as a login race (fixed in PR #17). The later login-page redirect confirms the session with the server before leaving the page, and a browser test logs out and back in several times to check that nobody gets bounced.
+- **Choose storage by how the data is used.** As the proposal planned, an early version also appended every price to a CSV file in cloud storage. Reading history only from PostgreSQL removed that second copy: each poll is one insert, each chart one query, and the CSV is built on request.
+- **The browser's copy of the session can lag behind the server.** Right after signing in or out, the session cached in the browser may not be updated yet. Right after sign-in, the dashboard saw an empty cached session and sent users back to the login page; PR #17 fixed it by confirming with the server first. The later login-page redirect confirms the session with the server before leaving the page, and a browser test logs out and back in several times to check that nobody gets bounced.
 - **Don't accept "flaky" without evidence.** Login failures on the local database were first put down to flakiness. When they came back, the logs showed that this database drops overlapping connections, and capping the pool at one connection (`DATABASE_POOL_MAX=1`) fixed them.
 - **Read the protocol details.** The server sends named SSE events (`alert`), which `EventSource.onmessage` never receives; the frontend has to listen for the event by name.
 - **Have a fallback for local tooling.** Docker would not start on one machine, so we documented `prisma dev` as a second way to run PostgreSQL.
