@@ -303,7 +303,8 @@ export default function WatchDetails() {
 								{uploadingLogo ? "Uploading..." : "Upload Logo"}
 							</Button>
 						</div>
-						<div>
+						{/*max-w-full keeps each table inside the card. On very narrow phones a table that's still too wide scrolls sideways inside its own box*/}
+						<div className="max-w-full overflow-x-auto">
 							<table className={tableClass}>
 								<tr>
 									<th className={tableHeaderClass}>Purchased Price</th>
@@ -319,7 +320,7 @@ export default function WatchDetails() {
 								</tr>
 							</table>
 						</div>
-						<div>
+						<div className="max-w-full overflow-x-auto">
 							<table>
 								<tr>
 									<th className={tableHeaderClass}>Gain Alert Status</th>
