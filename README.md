@@ -316,11 +316,11 @@ The app is not deployed; it runs locally as described above. The simplest deploy
 
 ## AI Assistance and Verification Summary
 
-> **TODO (Jake, with input from everyone):** summarize which AI tools the team used, for what, and how the output was checked (tests, CI, browser checks, PR review), including at least one case where AI output was wrong and how we caught it. Representative interactions are in [`ai-session.md`](ai-session.md).
-
 AI was primarily used to explore and provide a better understanding of new technologies along with how they integrate with the app’s existing architecture, in order to guide architectural design decisions, highlight potential difficulties & drawbacks, and streamline integration plans for new additions to the application. Our team focused on using AI to better understand high-level concepts and use-cases, rather than to generate and blindly copy code. 
 
 To evaluate AI output for correctness, our team employed a combination of interrogating the AI extensively for contradictory outputs, along with rigorous testing, both manually by going through user flows with console logging, and automatically via unit tests with the assistance of Vitest. 
+
+One representative mistake: when the Watch Details table overflowed on phone screens, AI suggested wrapping it in a scrolling container (`overflow-x-auto`). Testing showed the page still scrolled sideways, with the table's left edge cut off. Measuring the layout in the browser showed that the parent's `justify-items-center` let the container grow to the table's full width. Splitting the table and adding `max-w-full` fixed it, confirmed at 390, 360 and 320 px wide (see Lessons Learned). Representative AI interactions are in [`ai-session.md`](ai-session.md).
 
 ## Individual Contributions
 
