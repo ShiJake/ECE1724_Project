@@ -387,4 +387,4 @@ Commit authors map to people as follows: `Jake Shi` and `ShiJake` are Jake, `Ray
 
 ## Video Demo
 
-Video URL [`here`](https://drive.google.com/file/d/13jvz2XSXpTpuVSUwa4V-jwPsya9MPOar/view?usp=sharing)
+Video URL [`here`](https://drive.google.com/file/d/1nYKDUUErbAIjn7i6g5H3VueyhGPpnl40/view?usp=drive_link)
