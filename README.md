@@ -328,7 +328,7 @@ The app is not deployed; it runs locally as described above. The simplest deploy
 
 ## Individual Contributions
 
-Commit authors map to people as follows: `Jake Shi` and `ShiJake` are Jake, `Ray` and `rdai324` are Ray, `Nathan Le` is Nathan, and `Jyotiraditya` and `Jyotiraditya7` are Jyotiraditya. Merge commits titled "from ShiJake/..." name the repository owner's account, not who wrote or merged the work.
+Commit authors map to people as follows: `Jake Shi` and `ShiJake` are Jake, `Ray` and `rdai324` are Ray, `Nathan Le` is NathanLe056, and `Jyotiraditya` and `Jyotiraditya7` are Jyotiraditya. Merge commits titled "from ShiJake/..." name the repository owner's account, not who wrote or merged the work.
 
 > **TODO (Ray, Nathan, Jyotiraditya):** your list below was started from your commits on `main`. Correct it and add anything that isn't visible in commits.
 
@@ -353,11 +353,11 @@ Commit authors map to people as follows: `Jake Shi` and `ShiJake` are Jake, `Ray
 
 ### Nathan Le: prices, notifications and cloud storage
 
-- The Finnhub price poller, the SSE alert stream and alert emails, with edge-case tests; per-user stream isolation and alerts to the watch owner's email.
-- DigitalOcean Spaces storage helpers, the portfolio download and upload routes, and saving the portfolio to Spaces after every change.
-- Switching price history and the CSV download to read only from PostgreSQL, removing the copy in Spaces.
-- Front end [`logo`](react/src/components/Logo.tsx) component with per-watch logo upload (API and frontend) and removing logos from Spaces when a watch is deleted.
-- The dashboard's portfolio download and upload buttons, and a fix for a login session race.
+- The Finnhub price poller, the SSE alert stream and alert emails (with Ethereal preview support when SMTP is unconfigured), with edge-case tests; per-user stream isolation and alerts to the watch owner's email.
+- DigitalOcean Spaces storage helpers, the portfolio download and upload routes, non-fatal Spaces error handling and test cleanup, and saving the portfolio to Spaces after every change (plus exports).
+- Switching watches, portfolio state, price history, and the CSV download to read only from PostgreSQL, removing the price history copy in Spaces.
+- Front end [`logo`](react/src/components/Logo.tsx) component (with ticker fallback badges) with per-watch logo upload and authenticated streaming (API and frontend, with upload validation), and removing logos from Spaces when a watch is deleted.
+- The dashboard's portfolio download and upload buttons (with live refresh, concurrency locking, and error banners), cleanup of leftover root `react/` package files, and a fix for a Better Auth login session race.
 
 ### Jyotiraditya Kale: authentication and session management
 
@@ -381,6 +381,9 @@ Commit authors map to people as follows: `Jake Shi` and `ShiJake` are Jake, `Ray
 - **Have a fallback for local tooling.** Docker would not start on one machine, so we documented `prisma dev` as a second way to run PostgreSQL.
 - **HTTP requests are stateless, but sessions provide continuity.** Working with Better Auth helped understand how session cookies allow a server to recognize users across otherwise independent HTTP requests, without requiring credentials to be sent with every request.
 - **Enforce max-size constraints on front end components, even if it looks 'ok'** The table on the WatchDetails page used to overflow slightly out of the parent div when the screen was shrunken. This was initially ignored, because the overflow amount was seen as negligible and all relevant details were still visible. However, further investigation with even smaller screens (ex. mobile devices) showed that an entire column of the table could get obscured. The solution was two-fold: 1. split the table into more manageable pieces, and 2. enforce a max width on the table using the css "max-w-full" string, allowing the "overflow-x-auto" string to properly add scrolling for when the component does overflow on very small screens.
+- **Keep external storage side effects non-fatal and isolated in tests.** Syncing `portfolio.json` or logos to DigitalOcean Spaces can fail or finish out of order, so keeping Spaces errors non-fatal protects core routes, and cleaning up Spaces objects after database resets prevents stale files from colliding with reused IDs.
+- **Provide credential-free test modes for local and grading runs.** Supporting Ethereal preview links when SMTP variables are unset lets developers and graders verify alert emails without real inbox credentials or external mail servers.
+- **Guard concurrent UI actions and reset file inputs after selection.** Locking portfolio export/import actions against background polling and clearing the hidden file input value prevents overlapping requests and lets users re-upload the same `.json` file back-to-back.
 
 ## Video Demo
 
