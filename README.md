@@ -342,17 +342,18 @@ Commit authors map to people as follows: `Jake Shi` and `ShiJake` are Jake, `Ray
 ### Ray Dai: frontend
 
 - The initial project scaffold for both apps.
-- The React frontend: Login, Dashboard and Watch Details pages with routing; creating, editing and deleting watches; resetting alerts; refreshing prices every 10 seconds.
-- Tailwind and shadcn/ui styling and the reusable components (watch card, watch form, change label, banner, logo).
+- The React frontend: Login, Dashboard and Watch Details pages with routing; creating, editing and deleting watches; resetting alerts; polling back end for price updates every 10 seconds.
+- TailwindCSS and shadcn/ui styling with reusable components ([`watch card`](react/src/components/WatchCard.tsx), [`watch form`](react/src/components/WatchForm.tsx), [`login form`](react/src/components/LoginForm.tsx), [`percent change label`](react/src/components/ChangePctLabel.tsx), [`alert label`](react/src/components/AlertLabel.tsx), [`banner`](react/src/components/Banner.tsx)) and ([`CSS strings`](react/src/lib/ui.ts)).
 - The price history chart with threshold lines and the CSV download button; success and error messages; protection against overlapping form submissions.
-- Connecting the frontend to the SSE alert stream (in progress), and the demo video.
+- Connecting the frontend to the SSE alert stream (with support from Jake)
+- [`Video Demo`](https://drive.google.com/file/d/13jvz2XSXpTpuVSUwa4V-jwPsya9MPOar/view?usp=sharing)
 
 ### Nathan Le: prices, notifications and cloud storage
 
 - The Finnhub price poller, the SSE alert stream and alert emails, with edge-case tests; per-user stream isolation and alerts to the watch owner's email.
 - DigitalOcean Spaces storage helpers, the portfolio download and upload routes, and saving the portfolio to Spaces after every change.
 - Switching price history and the CSV download to read only from PostgreSQL, removing the copy in Spaces.
-- Per-watch logo upload (API and frontend) and removing logos from Spaces when a watch is deleted.
+- Front end [`logo`](react/src/components/Logo.tsx) component with per-watch logo upload (API and frontend) and removing logos from Spaces when a watch is deleted.
 - The dashboard's portfolio download and upload buttons, and a fix for a login session race.
 
 ### Jyotiraditya Kale: authentication and session management
@@ -381,4 +382,4 @@ Commit authors map to people as follows: `Jake Shi` and `ShiJake` are Jake, `Ray
 
 > **TODO (Ray):** add the video link, and make sure the instructor and TAs can open it.
 
-Video URL: TODO
+Video URL [`here`](https://drive.google.com/file/d/13jvz2XSXpTpuVSUwa4V-jwPsya9MPOar/view?usp=sharing)
