@@ -303,7 +303,7 @@ export default function WatchDetails() {
 								{uploadingLogo ? "Uploading..." : "Upload Logo"}
 							</Button>
 						</div>
-						<div>
+						<div className="overflow-x-auto">
 							<table className={tableClass}>
 								<tr>
 									<th className={tableHeaderClass}>Purchased Price</th>
