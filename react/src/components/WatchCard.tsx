@@ -26,7 +26,7 @@ export default function WatchCard({
 	onDelete,
 }: WatchCardProps) {
 	return (
-		<div className="flex justify-between md:w-2/3 w-full p-3 text-xl border-4 rounded-3xl border-cyan-900 bg-blue-300">
+		<div className="flex justify-between md:w-2/3 w-full p-3 md:text-xl text-md border-4 rounded-3xl border-cyan-900 bg-blue-300">
 			{/* Stack ticker+alert  above view details link*/}
 			<div className="flex items-center space-x-3">
 				<Logo logoUrl={logoUrl} id={id} ticker={ticker} />
