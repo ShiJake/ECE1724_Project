@@ -318,6 +318,10 @@ The app is not deployed; it runs locally as described above. The simplest deploy
 
 > **TODO (Jake, with input from everyone):** summarize which AI tools the team used, for what, and how the output was checked (tests, CI, browser checks, PR review), including at least one case where AI output was wrong and how we caught it. Representative interactions are in [`ai-session.md`](ai-session.md).
 
+AI was primarily used to explore and provide a better understanding of new technologies along with how they integrate with the app’s existing architecture, in order to guide architectural design decisions, highlight potential difficulties & drawbacks, and streamline integration plans for new additions to the application. Our team focused on using AI to better understand high-level concepts and use-cases, rather than to generate and blindly copy code. 
+
+To evaluate AI output for correctness, our team employed a combination of interrogating the AI extensively for contradictory outputs, along with rigorous testing with existing code systems with the assistance of Vitest. 
+
 ## Individual Contributions
 
 Commit authors map to people as follows: `Jake Shi` and `ShiJake` are Jake, `Ray` and `rdai324` are Ray, `Nathan Le` is NathanLe056, and `Jyotiraditya` and `Jyotiraditya7` are Jyotiraditya. Merge commits titled "from ShiJake/..." name the repository owner's account, not who wrote or merged the work.
