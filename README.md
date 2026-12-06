@@ -15,8 +15,6 @@ Stock Watch is a web app for people who buy a stock with an exit plan in mind. A
 | Nathan Le | 1012843764 | natedw.le@mail.utoronto.ca | `NathanLe056` |
 | Jyotiraditya Kale | 1013397370 | jyotiraditya.kale@mail.utoronto.ca | `Jyotiraditya7` |
 
-> **TODO (everyone):** fill in your own row with an email you check.
-
 ## Motivation
 
 Many retail investors buy a stock with an exit plan: sell once it is up 10%, or cut the loss if it falls 5%. Following that plan is harder than making it. Prices move all day while most of these investors are at work or in class, so they either check a brokerage app over and over or miss the moment.
@@ -330,7 +328,7 @@ The app is not deployed; it runs locally as described above. The simplest deploy
 
 Commit authors map to people as follows: `Jake Shi` and `ShiJake` are Jake, `Ray` and `rdai324` are Ray, `Nathan Le` is NathanLe056, and `Jyotiraditya` and `Jyotiraditya7` are Jyotiraditya. Merge commits titled "from ShiJake/..." name the repository owner's account, not who wrote or merged the work.
 
-> **TODO (Ray, Nathan, Jyotiraditya):** your list below was started from your commits on `main`. Correct it and add anything that isn't visible in commits.
+> **TODO (Ray, Jyotiraditya):** your list below was started from your commits on `main`. Correct it and add anything that isn't visible in commits.
 
 ### Jake Shi: backend API and database
 
