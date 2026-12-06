@@ -1,4 +1,4 @@
-## Understanding Better Auth session management, 6 December 2026
+## Understanding Better Auth session management
 
 ### Prompt
 
