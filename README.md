@@ -151,7 +151,7 @@ The frontend subscribes to the SSE stream using a custom `useSSE` hook. When the
 - **Accounts.** Sign up with a name, email and password, sign in and out. A signed-in user who opens the login page goes straight to their dashboard. Passwords are hashed by Better Auth, and sessions are stored server-side.
 - **Private watches.** Each user only sees and changes their own watches. Someone else's watch id gets the same "not found" answer as a missing one, so ids don't leak.
 - **Create, edit, delete.** New watches are checked: the ticker must exist on Finnhub, the purchase price must be positive, the gain threshold above 0 and the loss threshold 0 or below.
-- **Live prices and change.** The dashboard shows each watch's change from the purchase price, colour coded up or down.
+- **Live prices and change.** The dashboard shows each watch's change from the purchase price, colour coded up or down. The backend polls Finnhub every minute for live price updates, and the frontend polls the backend's GET /api/watches endpoint to update the frontend displays to match.
 - **Price chart.** Watch Details charts the stock's stored price history, including prices recorded before the watch was created, with the gain and loss targets drawn as lines.
 - **Alerts.** One alert per side when a threshold is crossed, sent to the live stream and processed for email notification. Emails are delivered through SMTP when configured; otherwise, Ethereal can generate test previews. The Watch Details page shows each side as *Live* or *Triggered*, and the user can reset them.
 - **Price history download** as a CSV file.
