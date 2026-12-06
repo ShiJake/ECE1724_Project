@@ -194,11 +194,12 @@ The chart plots the stock's price history with your gain target (green) and loss
 
 ### Alerts
 
-When a threshold is crossed, the server pushes a live alert to open Dashboard and Watch Details pages and attempts to send an email to the account's address. With SMTP credentials configured, the email is delivered through the configured mail provider. Otherwise, when `USE_ETHEREAL=true`, a test email is generated and its preview URL is logged by the backend. Ethereal previews are for testing and are not delivered to the user's inbox.
+When a threshold is crossed, the server pushes a live alert to open Dashboard and Watch Details pages as a pop-up, and attempts to send an email to the account's address. With SMTP credentials configured, the email is delivered through the configured mail provider. Otherwise, when `USE_ETHEREAL=true`, a test email is generated and its preview URL is logged by the backend. Ethereal previews are for testing and are not delivered to the user's inbox.
 
-The pop-up displays the stock ticker, alert type (gain or loss), percentage change from the purchase price, and current price. Users can dismiss alerts using the X button.
+The pop-up on the front end displays the stock ticker, alert type (gain or loss), percentage change from the purchase price, and current price. Users can dismiss alerts using the X button.
 
-> **TODO (Ray, after `frontend_SSE` merges):** add a screenshot of the alert pop-up and one sentence on what the user sees.
+<img src="docs/screenshots/watch-details-alert.png" alt="Live Alerts appear on the Watch Details page as a popup">
+<img src="docs/screenshots/dashboard-alert.png" alt="Live Alerts also appear on the dashboard as a popup">
 
 ### Phones
 
@@ -206,7 +207,9 @@ The app adapts to narrow screens.
 
 > **TODO (Ray, before Sunday):** at phone width (390 px) the summary table on Watch Details is wider than the screen, cuts off its first column and makes the page scroll sideways. Wrapping the table in a horizontally scrolling container (for example a `div` with `overflow-x-auto`) would fix it. Once it's fixed, add a phone screenshot of Watch Details here and change "The dashboard adapts" to "The app adapts".
 
-<img src="docs/screenshots/dashboard-phone.png" alt="Dashboard at phone width" width="300">
+| Narrow Dashboard | Narrow Watch Details |
+|---|---|
+| ![Narrow Dashboard](docs/screenshots/dashboard-phone.png) | ![Narrow Watch Details](docs/screenshots/watch-details-phone.png) |
 
 ### API documentation
 
@@ -379,7 +382,5 @@ Commit authors map to people as follows: `Jake Shi` and `ShiJake` are Jake, `Ray
 - **HTTP requests are stateless, but sessions provide continuity.** Working with Better Auth helped understand how session cookies allow a server to recognize users across otherwise independent HTTP requests, without requiring credentials to be sent with every request.
 
 ## Video Demo
-
-> **TODO (Ray):** add the video link, and make sure the instructor and TAs can open it.
 
 Video URL [`here`](https://drive.google.com/file/d/13jvz2XSXpTpuVSUwa4V-jwPsya9MPOar/view?usp=sharing)
