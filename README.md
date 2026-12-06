@@ -4,8 +4,6 @@ ECE1724 Web Development, Fall 2026, Team 11 final report.
 
 Stock Watch is a web app for people who buy a stock with an exit plan in mind. A user saves what they paid and the gain and loss percentages they want to act on. The server watches the price and tells them, by live alert and by email, when a target is crossed. The final sell decision stays with the user.
 
-> **TODO before submitting:** remove every "TODO" block in this file. Each one says who fills it in.
-
 ## Team Information
 
 | Name | Student number | Email | GitHub |
@@ -203,8 +201,6 @@ The pop-up on the front end displays the stock ticker, alert type (gain or loss)
 
 The app adapts to narrow screens.
 
-> **TODO (Ray, before Sunday):** at phone width (390 px) the summary table on Watch Details is wider than the screen, cuts off its first column and makes the page scroll sideways. Wrapping the table in a horizontally scrolling container (for example a `div` with `overflow-x-auto`) would fix it. Once it's fixed, add a phone screenshot of Watch Details here and change "The dashboard adapts" to "The app adapts".
-
 | Narrow Dashboard | Narrow Watch Details |
 |---|---|
 | ![Narrow Dashboard](docs/screenshots/dashboard-phone.png) | ![Narrow Watch Details](docs/screenshots/watch-details-phone.png) |
@@ -245,8 +241,6 @@ Then edit `express/.env`. Every setting is explained in [`express/.env.example`]
 | `USE_ETHEREAL` | Test email previews | Generates a preview URL instead of delivering an email when SMTP is not configured |
 
 The frontend needs no settings.
-
-> **TODO (whoever sends the credentials):** keep this line only once it is true. Credentials sent to TA.
 
 ### Database initialization
 
@@ -328,8 +322,6 @@ The app is not deployed; it runs locally as described above. The simplest deploy
 
 Commit authors map to people as follows: `Jake Shi` and `ShiJake` are Jake, `Ray` and `rdai324` are Ray, `Nathan Le` is NathanLe056, and `Jyotiraditya` and `Jyotiraditya7` are Jyotiraditya. Merge commits titled "from ShiJake/..." name the repository owner's account, not who wrote or merged the work.
 
-> **TODO (Ray, Jyotiraditya):** your list below was started from your commits on `main`. Correct it and add anything that isn't visible in commits.
-
 ### Jake Shi: backend API and database
 
 - Prisma schema and migrations for users, stocks, watches and price history, and the seed script with a demo account and made-up price history.
@@ -367,8 +359,6 @@ Commit authors map to people as follows: `Jake Shi` and `ShiJake` are Jake, `Ray
 - Removed the temporary `DEV_USER_ID` fallback so API authentication relies entirely on user sessions.
 
 ## Lessons Learned
-
-> **TODO (everyone):** edit, cut or add. These are drafts based on what happened during the project.
 
 - **Agree on interfaces early, then work in parallel.** Writing the database schema and API contract first let the frontend be built against seeded data before authentication and the poller existed. Passing the user lookup into `createApp()` let backend tests run without signing in.
 - **Keep tests away from outside services.** A real Finnhub key in a local `.env` once made the tests call Finnhub. Tests now ignore those keys and stub `fetch`, and CI runs without any secrets, which keeps results the same everywhere.
