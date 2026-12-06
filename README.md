@@ -12,7 +12,7 @@ Stock Watch is a web app for people who buy a stock with an exit plan in mind. A
 |---|---|---|---|
 | Jake Shi | TODO | TODO | `ShiJake` |
 | Ray Dai | TODO | TODO | `rdai324` |
-| Nathan Le | TODO | TODO | TODO |
+| Nathan Le | 1012843764 | nathanedwardle@gmail.com | `NathanLe056` |
 | Jyotiraditya Kale | TODO | TODO | `Jyotiraditya7` |
 
 > **TODO (everyone):** fill in your own row with an email you check.
