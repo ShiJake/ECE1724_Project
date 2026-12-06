@@ -202,7 +202,7 @@ The pop-up displays the stock ticker, alert type (gain or loss), percentage chan
 
 ### Phones
 
-The dashboard adapts to narrow screens.
+The app adapts to narrow screens.
 
 > **TODO (Ray, before Sunday):** at phone width (390 px) the summary table on Watch Details is wider than the screen, cuts off its first column and makes the page scroll sideways. Wrapping the table in a horizontally scrolling container (for example a `div` with `overflow-x-auto`) would fix it. Once it's fixed, add a phone screenshot of Watch Details here and change "The dashboard adapts" to "The app adapts".
 
