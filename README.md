@@ -380,6 +380,7 @@ Commit authors map to people as follows: `Jake Shi` and `ShiJake` are Jake, `Ray
 - **Read the protocol details.** The server sends named SSE events (`alert`), which `EventSource.onmessage` never receives; the frontend has to listen for the event by name.
 - **Have a fallback for local tooling.** Docker would not start on one machine, so we documented `prisma dev` as a second way to run PostgreSQL.
 - **HTTP requests are stateless, but sessions provide continuity.** Working with Better Auth helped understand how session cookies allow a server to recognize users across otherwise independent HTTP requests, without requiring credentials to be sent with every request.
+- **Enforce max-size constraints on front end components, even if it looks 'ok'** The table on the WatchDetails page used to overflow slightly out of the parent div when the screen was shrunken. This was initially ignored, because the overflow amount was seen as negligible and all relevant details were still visible. However, further investigation with even smaller screens (ex. mobile devices) showed that an entire column of the table could get obscured. The solution was two-fold: 1. split the table into more manageable pieces, and 2. enforce a max width on the table using the css "max-w-full" string, allowing the "overflow-x-auto" string to properly add scrolling for when the component does overflow on very small screens.
 
 ## Video Demo
 
