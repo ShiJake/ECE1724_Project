@@ -320,7 +320,7 @@ The app is not deployed; it runs locally as described above. The simplest deploy
 
 AI was primarily used to explore and provide a better understanding of new technologies along with how they integrate with the app’s existing architecture, in order to guide architectural design decisions, highlight potential difficulties & drawbacks, and streamline integration plans for new additions to the application. Our team focused on using AI to better understand high-level concepts and use-cases, rather than to generate and blindly copy code. 
 
-To evaluate AI output for correctness, our team employed a combination of interrogating the AI extensively for contradictory outputs, along with rigorous testing with existing code systems with the assistance of Vitest. 
+To evaluate AI output for correctness, our team employed a combination of interrogating the AI extensively for contradictory outputs, along with rigorous testing, both manually by going through user flows with console logging, and automatically via unit tests with the assistance of Vitest. 
 
 ## Individual Contributions
 
