@@ -37,8 +37,8 @@ export function Chart({ data, gainThresh, lossThresh, handleDownload }: ChartPro
   return (
     <Card className="w-5/6 bg-gray-800 text-gray-300">
       <CardHeader>
-        <CardTitle className="font-bold text-3xl">Price History Data</CardTitle>
-        <CardDescription className="text-lg text-gray-400">{`${data[0].date} - ${data[data.length-1].date}`}</CardDescription>
+        <CardTitle className="font-bold md:text-3xl text-2xl">Price History Data</CardTitle>
+        <CardDescription className="md:text-lg text-sm text-gray-400">{`${data[0].date} - ${data[data.length-1].date}`}</CardDescription>
       </CardHeader>
       <CardContent>
         <ChartContainer config={chartConfig} className="aspect-3/1">
@@ -48,8 +48,8 @@ export function Chart({ data, gainThresh, lossThresh, handleDownload }: ChartPro
             accessibilityLayer
 						data={data.map((entry) => ({ ...entry, gain: gainThresh, loss: lossThresh }))}
             margin={{
-              left: 12,
-              right: 12,
+              left: 2,
+              right: 2,
             }}
           >
             <CartesianGrid/>

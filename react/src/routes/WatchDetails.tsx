@@ -303,24 +303,33 @@ export default function WatchDetails() {
 								{uploadingLogo ? "Uploading..." : "Upload Logo"}
 							</Button>
 						</div>
-						<div>
+						{/*max-w-full keeps each table inside the card. On very narrow phones a table that's still too wide scrolls sideways inside its own box*/}
+						<div className="max-w-full overflow-x-auto">
 							<table className={tableClass}>
 								<tr>
 									<th className={tableHeaderClass}>Purchased Price</th>
 									<th className={tableHeaderClass}>Current Price</th>
 									<th className={tableHeaderClass}>% Change from Purchased</th>
 									<th className={tableHeaderClass}>Last Updated</th>
-									<th className={tableHeaderClass}>Gain Alert Status</th>
-									<th className={tableHeaderClass}>Loss Alert Status</th>
-									<th className={tableHeaderClass}>Reset Alerts</th>
 								</tr>
 								<tr>
 									<td className={tableEntryClass}>{`$${watch.purchasePrice}`}</td>
 									<td className={tableEntryClass}>{!watch.currentPrice ? "N/A" : `$${watch.currentPrice}`}</td>
 									<td className={tableEntryClass}>{!watch.currentPrice ? "N/A" : <ChangePctLabel pct={watch.changePct} />}</td>
 									<td className={tableEntryClass}>{!watch.currentPrice ? "N/A" : new Date(watch.priceUpdatedAt).toLocaleTimeString()}</td>
-											<td className={tableEntryClass}><AlertLabel alert={watch.gainNotified} resetting={submitting} /></td>
-											<td className={tableEntryClass}><AlertLabel alert={watch.lossNotified} resetting={submitting} /></td>
+								</tr>
+							</table>
+						</div>
+						<div className="max-w-full overflow-x-auto">
+							<table>
+								<tr>
+									<th className={tableHeaderClass}>Gain Alert Status</th>
+									<th className={tableHeaderClass}>Loss Alert Status</th>
+									<th className={tableHeaderClass}>Reset Alerts</th>
+								</tr>
+								<tr>
+									<td className={tableEntryClass}><AlertLabel alert={watch.gainNotified} resetting={submitting} /></td>
+									<td className={tableEntryClass}><AlertLabel alert={watch.lossNotified} resetting={submitting} /></td>
 									<td className={tableEntryClass}>
 										{/*Reset Alerts switch*/}
 										<Switch
