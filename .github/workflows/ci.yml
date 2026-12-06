@@ -61,7 +61,7 @@ jobs:
     timeout-minutes: 10
     defaults:
       run:
-        working-directory: react/my-app
+        working-directory: react
 
     steps:
       - uses: actions/checkout@v5

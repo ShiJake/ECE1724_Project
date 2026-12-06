@@ -1,6 +1,7 @@
 import WatchCard from "../components/WatchCard";
 import WatchForm from "../components/WatchForm";
 import Banner from "../components/Banner";
+import AlertPopups from "../components/AlertPopups";
 import { useNavigate, useParams } from "react-router";
 import { useEffect, useRef, useState } from "react";
 import type { Watch, WatchPayload} from "../types";
@@ -8,12 +9,16 @@ import { ButtonGroup } from "../components/ui/button-group";
 import { Button } from "../components/ui/button";
 import { pageContainerClass, errorMsgClass, msgClass, buttonClass, h2Class, errStatusMsgClass, statusMsgClass } from "../lib/ui";
 import { authClient } from "../lib/auth-client";
+import useSSE from "../lib/useSSE";
 
 export default function Dashboard() {
 	const params = useParams();
 	const navigate = useNavigate();
-    const fileInputRef = useRef<HTMLInputElement | null>(null);
-    const { data: session, isPending } = authClient.useSession();
+	const fileInputRef = useRef<HTMLInputElement | null>(null);
+	const { data: session, isPending } = authClient.useSession();
+	// Gain/loss alerts pushed by the server. Prices still come from the 10 second update below,
+	// since the stream only sends an event when a threshold is crossed.
+	const { alerts, dismissAlert } = useSSE('/api/alerts/stream', !!session);
 
 	useEffect(() => {
 		if (isPending || session) return;
@@ -29,7 +34,7 @@ export default function Dashboard() {
 			cancelled = true;
 		};
 	}, [isPending, session, navigate]);
-	
+
 	const [watches, setWatches] = useState<Watch[]>([]);
 	const [loading, setLoading] = useState(true);
 	const [loadError, setLoadError] = useState(false);
@@ -214,6 +219,8 @@ export default function Dashboard() {
 	return (
 		<div className={pageContainerClass}>
 			<Banner/>
+			{/*Live alert pop-ups*/}
+			<AlertPopups alerts={alerts} onDismiss={dismissAlert} />
 			<div className='flex-col justify-items-center lg:w-2/3 w-full px-5 py-3 space-y-6 border-3 rounded-lg bg-blue-200  border-cyan-900 '>
 				<h2 className={h2Class}>{`Welcome Back ${session?.user.name ?? ""}`}</h2>
 				{/*Non-Dismissable Status/Error messages + WatchCard list*/}

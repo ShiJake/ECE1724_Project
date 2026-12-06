@@ -23,6 +23,8 @@ import {
 	errStatusMsgClass,
 	statusMsgClass,
 } from "../lib/ui";
+import useSSE from "../lib/useSSE";
+import AlertPopups from "../components/AlertPopups";
 
 // This will all be fetched from backend using Watch id number passed in as route param
 const empty_watch: Watch = {
@@ -47,6 +49,9 @@ export default function WatchDetails() {
 	const navigate = useNavigate();
 
 	const { data: session, isPending } = authClient.useSession();
+	// Gain/loss alerts pushed by the server. Prices still come from the 10 second update below,
+	// since the stream only sends an event when a threshold is crossed.
+	const { alerts, dismissAlert } = useSSE('/api/alerts/stream', !!session);
 
 	useEffect(() => {
 		if (!isPending && !session) {
@@ -267,6 +272,8 @@ export default function WatchDetails() {
 	return (
 		<div className={pageContainerClass}>
 			<Banner/>
+			{/*Live alert pop-ups*/}
+			<AlertPopups alerts={alerts} onDismiss={dismissAlert} />
 			<div className="w-full p-3 border-4 rounded-3xl bg-gray-400 border-cyan-950">
 				{/*Non-Dismissable status/error messages*/}
 				{loading ? (

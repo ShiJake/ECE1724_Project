@@ -22,6 +22,16 @@ export type Watch = {
 	changePct: number;
 }
 
+// A gain/loss alert pushed by the server on /api/alerts/stream
+export type AlertEvent = {
+	type: "gain" | "loss";
+	watchId: number;
+	ticker: string;
+	currentPrice: number;
+	purchasePrice: number;
+	changePct: number;	// Percent change from the purchase price, e.g. 10.5
+}
+
 // For use with price history
 export type priceData = {
 	date: string;
