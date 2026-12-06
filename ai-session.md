@@ -18,7 +18,7 @@ AI explained how Better Auth manages registration, sign-in and session creation.
 
 ### Prompt
 
-While implementing Finnhub price polling in the Stock Watch application, I wanted to work through how background polling interacts with Express routes, PostgreSQL price history, per-user Server-Sent Events (SSE) alert streams and email notifications. I used AI to explore edge cases around Finnhub API errors and rate limits, invalid tickers, duplicate alert prevention, scoping alert streams and emails to the watch owner and testing without live external services or SMTP credentials.
+While implementing Finnhub price polling in the Stock Watch application, Nathan wanted to work through how background polling interacts with Express routes, PostgreSQL price history, per-user Server-Sent Events (SSE) alert streams and email notifications. He used AI to explore edge cases around Finnhub API errors and rate limits, invalid tickers, duplicate alert prevention, scoping alert streams and emails to the watch owner and testing without live external services or SMTP credentials.
 
 ### AI Response
 
@@ -27,6 +27,6 @@ AI explained how to structure a background price poller wired into application s
 ### What Your Team Did With It
 
 - Used the discussion to map out how background polling, alert deduplication, per-user SSE streams and email notifications fit together in the Express backend.
-- Evaluated the ideas against our existing Express app, watch routes, Prisma/PostgreSQL persistence and Vitest setup rather than copying code blindly.
-- Based on that, implemented Finnhub polling, per-user SSE alert delivery, SMTP/Ethereal alert emails and edge-case tests.
+- Evaluated the ideas against the existing Express app, watch routes, Prisma/PostgreSQL persistence and Vitest setup rather than copying code blindly.
+- Based on that, Nathan implemented Finnhub polling, per-user SSE alert delivery, SMTP/Ethereal alert emails and edge-case tests.
 - Verified the implementation with Vitest, the full backend test suite and TypeScript type-checking.
