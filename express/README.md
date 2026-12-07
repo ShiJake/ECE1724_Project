@@ -22,8 +22,8 @@ account.
 For live prices and alerts, put a free [Finnhub](https://finnhub.io) key in `FINNHUB_API_KEY`.
 Without it the API still works, but prices never update and new tickers aren't checked.
 Alert emails also need the `SMTP_*` settings; without them alerts only go to the live stream.
-Saving portfolios to DigitalOcean Spaces needs the `DO_SPACES_*` settings; without them the
-portfolio routes still work and nothing is saved.
+Saving portfolios and watch logos to DigitalOcean Spaces needs the `DO_SPACES_*` settings;
+without them the portfolio routes still work and nothing is saved, but logo uploads fail.
 
 The test database is created by `docker/init-test-db.sql`, which only runs the first time the
 volume is created. If you started the container before that file existed, run
@@ -72,6 +72,8 @@ Interactive docs: `/api/docs` (Swagger UI); raw spec: `/api/openapi.json`.
 | DELETE | `/api/watches/:id` | Delete a watch |
 | GET | `/api/watches/:id/prices` | All stored prices for the watch's stock, oldest first, including ones from before the watch was created |
 | GET | `/api/watches/:id/prices.csv` | The same history as a CSV download (`timestamp,price`) |
+| POST | `/api/watches/:id/logo` | Upload the watch's logo (multipart field `logo`: PNG, JPEG, WebP or SVG, up to 2 MB) to Spaces |
+| GET | `/api/watches/:id/logo` | The watch's logo image, read from Spaces |
 | GET | `/api/watches/portfolio.json` | All of the user's watches as a portfolio file download |
 | POST | `/api/watches/portfolio/import` | Add the watches from a portfolio file |
 | GET | `/api/alerts/stream` | Live gain/loss alerts for the signed-in user (server-sent events) |
@@ -88,9 +90,13 @@ The portfolio file is
 The import takes that file (or its text as `{ "json": "<file contents>" }`), checks every watch
 with the same rules as `POST /api/watches`, and creates them all in one transaction, so a bad
 watch means none are added. Existing watches are kept, so importing a file twice makes
-duplicates. Imported tickers aren't checked with Finnhub. Both portfolio routes also save the
-user's current portfolio to Spaces at `users/<userId>/portfolio.json` when `DO_SPACES_*` is
-set; if that upload fails it's logged and the request still succeeds.
+duplicates. Imported tickers aren't checked with Finnhub. When `DO_SPACES_*` is set, the
+user's current portfolio is saved to Spaces at `users/<userId>/portfolio.json` after every
+create, edit, delete and import, and on download; if that upload fails it's logged and the
+request still succeeds.
+
+Logos are stored in Spaces at `logos/<userId>/watch-<id>-<time>.<ext>`, and the key is kept in
+`Watch.logoUrl`. Deleting a watch also deletes its logo from Spaces.
 
 Validation (from the proposal): ticker is 1-12 letters, digits, `.` or `-` (upper-cased);
 `purchasePrice > 0`; `gainPct > 0`; `lossPct <= 0` (e.g. `-5` means alert at a 5% drop).

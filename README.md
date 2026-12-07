@@ -4,8 +4,6 @@ ECE1724 Web Development, Fall 2026, Team 11 final report.
 
 Stock Watch is a web app for people who buy a stock with an exit plan in mind. A user saves what they paid and the gain and loss percentages they want to act on. The server watches the price and tells them, by live alert and by email, when a target is crossed. The final sell decision stays with the user.
 
-> **TODO before submitting:** remove every "TODO" block in this file. Each one says who fills it in.
-
 ## Team Information
 
 | Name | Student number | Email | GitHub |
@@ -14,8 +12,6 @@ Stock Watch is a web app for people who buy a stock with an exit plan in mind. A
 | Ray Dai | 1006473086 | ray.dai@mail.utoronto.ca | `rdai324` |
 | Nathan Le | 1012843764 | natedw.le@mail.utoronto.ca | `NathanLe056` |
 | Jyotiraditya Kale | 1013397370 | jyotiraditya.kale@mail.utoronto.ca | `Jyotiraditya7` |
-
-> **TODO (everyone):** fill in your own row with an email you check.
 
 ## Motivation
 
@@ -155,7 +151,7 @@ The frontend subscribes to the SSE stream using a custom `useSSE` hook. When the
 - **Accounts.** Sign up with a name, email and password, sign in and out. A signed-in user who opens the login page goes straight to their dashboard. Passwords are hashed by Better Auth, and sessions are stored server-side.
 - **Private watches.** Each user only sees and changes their own watches. Someone else's watch id gets the same "not found" answer as a missing one, so ids don't leak.
 - **Create, edit, delete.** New watches are checked: the ticker must exist on Finnhub, the purchase price must be positive, the gain threshold above 0 and the loss threshold 0 or below.
-- **Live prices and change.** The dashboard shows each watch's change from the purchase price, colour coded up or down.
+- **Live prices and change.** The dashboard shows each watch's change from the purchase price, colour coded up or down. The backend polls Finnhub every minute for live price updates, and the frontend polls the backend's GET /api/watches endpoint to update the frontend displays to match.
 - **Price chart.** Watch Details charts the stock's stored price history, including prices recorded before the watch was created, with the gain and loss targets drawn as lines.
 - **Alerts.** One alert per side when a threshold is crossed, sent to the live stream and processed for email notification. Emails are delivered through SMTP when configured; otherwise, Ethereal can generate test previews. The Watch Details page shows each side as *Live* or *Triggered*, and the user can reset them.
 - **Price history download** as a CSV file.
@@ -194,19 +190,20 @@ The chart plots the stock's price history with your gain target (green) and loss
 
 ### Alerts
 
-When a threshold is crossed, the server pushes a live alert to open Dashboard and Watch Details pages and attempts to send an email to the account's address. With SMTP credentials configured, the email is delivered through the configured mail provider. Otherwise, when `USE_ETHEREAL=true`, a test email is generated and its preview URL is logged by the backend. Ethereal previews are for testing and are not delivered to the user's inbox.
+When a threshold is crossed, the server pushes a live alert to open Dashboard and Watch Details pages as a pop-up, and attempts to send an email to the account's address. With SMTP credentials configured, the email is delivered through the configured mail provider. Otherwise, when `USE_ETHEREAL=true`, a test email is generated and its preview URL is logged by the backend. Ethereal previews are for testing and are not delivered to the user's inbox.
 
-The pop-up displays the stock ticker, alert type (gain or loss), percentage change from the purchase price, and current price. Users can dismiss alerts using the X button.
+The pop-up on the front end displays the stock ticker, alert type (gain or loss), percentage change from the purchase price, and current price. Users can dismiss alerts using the X button.
 
-> **TODO (Ray, after `frontend_SSE` merges):** add a screenshot of the alert pop-up and one sentence on what the user sees.
+<img src="docs/screenshots/watch-details-alert.png" alt="Live Alerts appear on the Watch Details page as a popup">
+<img src="docs/screenshots/dashboard-alert.png" alt="Live Alerts also appear on the dashboard as a popup">
 
 ### Phones
 
-The dashboard adapts to narrow screens.
+The app adapts to narrow screens.
 
-> **TODO (Ray, before Sunday):** at phone width (390 px) the summary table on Watch Details is wider than the screen, cuts off its first column and makes the page scroll sideways. Wrapping the table in a horizontally scrolling container (for example a `div` with `overflow-x-auto`) would fix it. Once it's fixed, add a phone screenshot of Watch Details here and change "The dashboard adapts" to "The app adapts".
-
-<img src="docs/screenshots/dashboard-phone.png" alt="Dashboard at phone width" width="300">
+| Narrow Dashboard | Narrow Watch Details |
+|---|---|
+| ![Narrow Dashboard](docs/screenshots/dashboard-phone.png) | ![Narrow Watch Details](docs/screenshots/watch-details-phone.png) |
 
 ### API documentation
 
@@ -233,19 +230,17 @@ cp .env.example .env
 
 Then edit `express/.env`. Every setting is explained in [`express/.env.example`](express/.env.example):
 
-| Setting | Needed for | Without it |
+| Setting | Needed for | How to set it |
 |---|---|---|
-| `DATABASE_URL`, `TEST_DATABASE_URL` | Everything | The defaults match `docker-compose.yml` |
-| `BETTER_AUTH_SECRET` | Sign-in | Generate one with `openssl rand -base64 32` |
-| `DEMO_USER_EMAIL`, `DEMO_USER_PASSWORD` | `npm run db:seed` | The seed fails without a password |
-| `FINNHUB_API_KEY` | Live prices, alerts, ticker check | Prices never update and any ticker is accepted |
-| `DO_SPACES_*` | Portfolio backup and logos | Portfolios still download and upload but aren't saved to Spaces; logo upload fails |
-| `SMTP_*`, `ALERT_EMAIL_FROM` | Actual email delivery | Without SMTP credentials, emails use Ethereal previews if `USE_ETHEREAL=true` |
-| `USE_ETHEREAL` | Test email previews | Generates a preview URL instead of delivering an email when SMTP is not configured |
+| `DATABASE_URL`, `TEST_DATABASE_URL` | Everything | The defaults in [`.env.example`](express/.env.example) match `docker-compose.yml` and are sufficient |
+| `BETTER_AUTH_SECRET` | Sign-in | Generate one with `openssl rand -base64 32` and paste it into your .env |
+| `DEMO_USER_EMAIL`, `DEMO_USER_PASSWORD` | `npm run db:seed` (Seed fails without a password) | The defaults in [`.env.example`](express/.env.example) are sufficient |
+| `FINNHUB_API_KEY` | Live prices, alerts, ticker check | Register for Finnhub [`here`](https://finnhub.io/register) and generate a free API key on your [`Finnhub Dashboard`](https://finnhub.io/dashboard) |
+| `DO_SPACES_*` | Logo upload and download for frontend-access, as well as Portfolio backups on Cloud Storage (Portfolio download/upload still function) | See emailed zip file for values |
+| `SMTP_*`, `ALERT_EMAIL_FROM` | Actual email delivery. Without SMTP credentials, emails use Ethereal previews if `USE_ETHEREAL=true` | See emailed zip file for values |
+| `USE_ETHEREAL` | Generates a test email preview URL in backend's console log instead of delivering an email if SMTP is not configured | The default value (true) in [`.env.example`](express/.env.example) is sufficient | 
 
 The frontend needs no settings.
-
-> **TODO (whoever sends the credentials):** keep this line only once it is true. Credentials sent to TA.
 
 ### Database initialization
 
@@ -321,13 +316,15 @@ The app is not deployed; it runs locally as described above. The simplest deploy
 
 ## AI Assistance and Verification Summary
 
-> **TODO (Jake, with input from everyone):** summarize which AI tools the team used, for what, and how the output was checked (tests, CI, browser checks, PR review), including at least one case where AI output was wrong and how we caught it. Representative interactions are in [`ai-session.md`](ai-session.md).
+AI was primarily used to explore and provide a better understanding of new technologies along with how they integrate with the app’s existing architecture, in order to guide architectural design decisions, highlight potential difficulties & drawbacks, and streamline integration plans for new additions to the application. Our team focused on using AI to better understand high-level concepts and use-cases, rather than to generate and blindly copy code. 
+
+To evaluate AI output for correctness, our team employed a combination of interrogating the AI extensively for contradictory outputs, along with rigorous testing, both manually by going through user flows with console logging, and automatically via unit tests with the assistance of Vitest. 
+
+One representative mistake: when the Watch Details table overflowed on phone screens, AI suggested wrapping it in a scrolling container (`overflow-x-auto`). Testing showed the page still scrolled sideways, with the table's left edge cut off. Measuring the layout in the browser showed that the parent's `justify-items-center` let the container grow to the table's full width. Splitting the table and adding `max-w-full` fixed it, confirmed at 390, 360 and 320 px wide (see Lessons Learned). Representative AI interactions are in [`ai-session.md`](ai-session.md).
 
 ## Individual Contributions
 
-Commit authors map to people as follows: `Jake Shi` and `ShiJake` are Jake, `Ray` and `rdai324` are Ray, `Nathan Le` is Nathan, and `Jyotiraditya` and `Jyotiraditya7` are Jyotiraditya. Merge commits titled "from ShiJake/..." name the repository owner's account, not who wrote or merged the work.
-
-> **TODO (Ray, Nathan, Jyotiraditya):** your list below was started from your commits on `main`. Correct it and add anything that isn't visible in commits.
+Commit authors map to people as follows: `Jake Shi` and `ShiJake` are Jake, `Ray` and `rdai324` are Ray, `Nathan Le` is NathanLe056, and `Jyotiraditya` and `Jyotiraditya7` are Jyotiraditya. Merge commits titled "from ShiJake/..." name the repository owner's account, not who wrote or merged the work.
 
 ### Jake Shi: backend API and database
 
@@ -342,18 +339,19 @@ Commit authors map to people as follows: `Jake Shi` and `ShiJake` are Jake, `Ray
 ### Ray Dai: frontend
 
 - The initial project scaffold for both apps.
-- The React frontend: Login, Dashboard and Watch Details pages with routing; creating, editing and deleting watches; resetting alerts; refreshing prices every 10 seconds.
-- Tailwind and shadcn/ui styling and the reusable components (watch card, watch form, change label, banner, logo).
+- The React frontend: Login, Dashboard and Watch Details pages with routing; creating, editing and deleting watches; resetting alerts; polling back end for price updates every 10 seconds.
+- TailwindCSS and shadcn/ui styling with reusable components ([`watch card`](react/src/components/WatchCard.tsx), [`watch form`](react/src/components/WatchForm.tsx), [`login form`](react/src/components/LoginForm.tsx), [`percent change label`](react/src/components/ChangePctLabel.tsx), [`alert label`](react/src/components/AlertLabel.tsx), [`banner`](react/src/components/Banner.tsx)) and ([`CSS strings`](react/src/lib/ui.ts)).
 - The price history chart with threshold lines and the CSV download button; success and error messages; protection against overlapping form submissions.
-- Connecting the frontend to the SSE alert stream (in progress), and the demo video.
+- Connecting the frontend to the SSE alert stream (with support from Jake)
+- [`Video Demo`](https://drive.google.com/file/d/13jvz2XSXpTpuVSUwa4V-jwPsya9MPOar/view?usp=sharing)
 
 ### Nathan Le: prices, notifications and cloud storage
 
-- The Finnhub price poller, the SSE alert stream and alert emails, with edge-case tests; per-user stream isolation and alerts to the watch owner's email.
-- DigitalOcean Spaces storage helpers, the portfolio download and upload routes, and saving the portfolio to Spaces after every change.
-- Switching price history and the CSV download to read only from PostgreSQL, removing the copy in Spaces.
-- Per-watch logo upload (API and frontend) and removing logos from Spaces when a watch is deleted.
-- The dashboard's portfolio download and upload buttons, and a fix for a login session race.
+- The Finnhub price poller, the SSE alert stream and alert emails (with Ethereal preview support when SMTP is unconfigured), with edge-case tests; per-user stream isolation and alerts to the watch owner's email.
+- DigitalOcean Spaces storage helpers, the portfolio download and upload routes, non-fatal Spaces error handling and test cleanup, and saving the portfolio to Spaces after every change (plus exports).
+- Switching watches, portfolio state, price history, and the CSV download to read only from PostgreSQL, removing the price history copy in Spaces.
+- Front end [`logo`](react/src/components/Logo.tsx) component (with ticker fallback badges) with per-watch logo upload and authenticated streaming (API and frontend, with upload validation), and removing logos from Spaces when a watch is deleted.
+- The dashboard's portfolio download and upload buttons (with live refresh, concurrency locking, and error banners), cleanup of leftover root `react/` package files, and a fix for a Better Auth login session race.
 
 ### Jyotiraditya Kale: authentication and session management
 
@@ -366,8 +364,6 @@ Commit authors map to people as follows: `Jake Shi` and `ShiJake` are Jake, `Ray
 
 ## Lessons Learned
 
-> **TODO (everyone):** edit, cut or add. These are drafts based on what happened during the project.
-
 - **Agree on interfaces early, then work in parallel.** Writing the database schema and API contract first let the frontend be built against seeded data before authentication and the poller existed. Passing the user lookup into `createApp()` let backend tests run without signing in.
 - **Keep tests away from outside services.** A real Finnhub key in a local `.env` once made the tests call Finnhub. Tests now ignore those keys and stub `fetch`, and CI runs without any secrets, which keeps results the same everywhere.
 - **Choose storage by how the data is used.** As the proposal planned, an early version also appended every price to a CSV file in cloud storage. Reading history only from PostgreSQL removed that second copy: each poll is one insert, each chart one query, and the CSV is built on request.
@@ -376,9 +372,11 @@ Commit authors map to people as follows: `Jake Shi` and `ShiJake` are Jake, `Ray
 - **Read the protocol details.** The server sends named SSE events (`alert`), which `EventSource.onmessage` never receives; the frontend has to listen for the event by name.
 - **Have a fallback for local tooling.** Docker would not start on one machine, so we documented `prisma dev` as a second way to run PostgreSQL.
 - **HTTP requests are stateless, but sessions provide continuity.** Working with Better Auth helped understand how session cookies allow a server to recognize users across otherwise independent HTTP requests, without requiring credentials to be sent with every request.
+- **Enforce max-size constraints on front end components, even if it looks 'ok'** The table on the WatchDetails page used to overflow slightly out of the parent div when the screen was shrunken. This was initially ignored, because the overflow amount was seen as negligible and all relevant details were still visible. However, further investigation with even smaller screens (ex. mobile devices) showed that an entire column of the table could get obscured. The solution was two-fold: 1. split the table into more manageable pieces, and 2. enforce a max width on the table using the css "max-w-full" string, allowing the "overflow-x-auto" string to properly add scrolling for when the component does overflow on very small screens.
+- **Keep external storage side effects non-fatal and isolated in tests.** Syncing `portfolio.json` or logos to DigitalOcean Spaces can fail or finish out of order, so keeping Spaces errors non-fatal protects core routes, and cleaning up Spaces objects after database resets prevents stale files from colliding with reused IDs.
+- **Provide credential-free test modes for local and grading runs.** Supporting Ethereal preview links when SMTP variables are unset lets developers and graders verify alert emails without real inbox credentials or external mail servers.
+- **Guard concurrent UI actions and reset file inputs after selection.** Locking portfolio export/import actions against background polling and clearing the hidden file input value prevents overlapping requests and lets users re-upload the same `.json` file back-to-back.
 
 ## Video Demo
 
-> **TODO (Ray):** add the video link, and make sure the instructor and TAs can open it.
-
-Video URL: TODO
+Video URL [`here`](https://drive.google.com/file/d/1nYKDUUErbAIjn7i6g5H3VueyhGPpnl40/view?usp=drive_link)
