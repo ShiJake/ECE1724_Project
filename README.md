@@ -343,7 +343,7 @@ Commit authors map to people as follows: `Jake Shi` and `ShiJake` are Jake, `Ray
 - TailwindCSS and shadcn/ui styling with reusable components ([`watch card`](react/src/components/WatchCard.tsx), [`watch form`](react/src/components/WatchForm.tsx), [`login form`](react/src/components/LoginForm.tsx), [`percent change label`](react/src/components/ChangePctLabel.tsx), [`alert label`](react/src/components/AlertLabel.tsx), [`banner`](react/src/components/Banner.tsx)) and ([`CSS strings`](react/src/lib/ui.ts)).
 - The price history chart with threshold lines and the CSV download button; success and error messages; protection against overlapping form submissions.
 - Connecting the frontend to the SSE alert stream (with support from Jake)
-- [`Video Demo`](https://drive.google.com/file/d/13jvz2XSXpTpuVSUwa4V-jwPsya9MPOar/view?usp=sharing)
+- [`Video Demo`](https://drive.google.com/file/d/1nYKDUUErbAIjn7i6g5H3VueyhGPpnl40/view?usp=drive_link)
 
 ### Nathan Le: prices, notifications and cloud storage
 
