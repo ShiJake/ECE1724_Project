@@ -236,8 +236,8 @@ Then edit `express/.env`. Every setting is explained in [`express/.env.example`]
 | `BETTER_AUTH_SECRET` | Sign-in | Generate one with `openssl rand -base64 32` and paste it into your .env |
 | `DEMO_USER_EMAIL`, `DEMO_USER_PASSWORD` | `npm run db:seed` (Seed fails without a password) | The defaults in [`.env.example`](express/.env.example) are sufficient |
 | `FINNHUB_API_KEY` | Live prices, alerts, ticker check | Register for Finnhub [`here`](https://finnhub.io/register) and generate a free API key on your [`Finnhub Dashboard`](https://finnhub.io/dashboard) |
-| `DO_SPACES_*` | Logo upload and download for frontend-access, as well as Portfolio backups on Cloud Storage (Portfolio download/upload still function) |  |
-| `SMTP_*`, `ALERT_EMAIL_FROM` | Actual email delivery. Without SMTP credentials, emails use Ethereal previews if `USE_ETHEREAL=true` | |
+| `DO_SPACES_*` | Logo upload and download for frontend-access, as well as Portfolio backups on Cloud Storage (Portfolio download/upload still function) | See emailed zip file for values |
+| `SMTP_*`, `ALERT_EMAIL_FROM` | Actual email delivery. Without SMTP credentials, emails use Ethereal previews if `USE_ETHEREAL=true` | See emailed zip file for values |
 | `USE_ETHEREAL` | Generates a test email preview URL in backend's console log instead of delivering an email if SMTP is not configured | The default value (true) in [`.env.example`](express/.env.example) is sufficient | 
 
 The frontend needs no settings.
