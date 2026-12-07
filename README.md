@@ -230,15 +230,15 @@ cp .env.example .env
 
 Then edit `express/.env`. Every setting is explained in [`express/.env.example`](express/.env.example):
 
-| Setting | Needed for | Without it |
+| Setting | Needed for | How to set it |
 |---|---|---|
-| `DATABASE_URL`, `TEST_DATABASE_URL` | Everything | The defaults match `docker-compose.yml` |
-| `BETTER_AUTH_SECRET` | Sign-in | Generate one with `openssl rand -base64 32` |
-| `DEMO_USER_EMAIL`, `DEMO_USER_PASSWORD` | `npm run db:seed` | The seed fails without a password |
-| `FINNHUB_API_KEY` | Live prices, alerts, ticker check | Prices never update and any ticker is accepted |
-| `DO_SPACES_*` | Portfolio backup and logos | Portfolios still download and upload but aren't saved to Spaces; logo upload fails |
-| `SMTP_*`, `ALERT_EMAIL_FROM` | Actual email delivery | Without SMTP credentials, emails use Ethereal previews if `USE_ETHEREAL=true` |
-| `USE_ETHEREAL` | Test email previews | Generates a preview URL instead of delivering an email when SMTP is not configured |
+| `DATABASE_URL`, `TEST_DATABASE_URL` | Everything | The defaults in [`.env.example`](express/.env.example) match `docker-compose.yml` and are sufficient |
+| `BETTER_AUTH_SECRET` | Sign-in | Generate one with `openssl rand -base64 32` and paste it into your .env |
+| `DEMO_USER_EMAIL`, `DEMO_USER_PASSWORD` | `npm run db:seed` (Seed fails without a password) | The defaults in [`.env.example`](express/.env.example) are sufficient |
+| `FINNHUB_API_KEY` | Live prices, alerts, ticker check | Register for Finnhub [`here`](https://finnhub.io/register) and generate a free API key on your [`Finnhub Dashboard`](https://finnhub.io/dashboard) |
+| `DO_SPACES_*` | Logo upload and download for frontend-access, as well as Portfolio backups on Cloud Storage (Portfolio download/upload still function) |  |
+| `SMTP_*`, `ALERT_EMAIL_FROM` | Actual email delivery. Without SMTP credentials, emails use Ethereal previews if `USE_ETHEREAL=true` | |
+| `USE_ETHEREAL` | Generates a test email preview URL in backend's console log instead of delivering an email if SMTP is not configured | The default value (true) in [`.env.example`](express/.env.example) is sufficient | 
 
 The frontend needs no settings.
 
